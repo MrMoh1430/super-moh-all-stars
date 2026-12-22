@@ -1,0 +1,25 @@
+{
+  "name": "super-mario-ultra-all-stars",
+  "productName": "Super Mario Ultra All-Stars",
+  "version": "0.1.0",
+  "description": "Launcher for native PC ports. Contains no games and no game data.",
+  "main": "src/main/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "test:ui": "node scripts/ui-smoke.js",
+    "build": "node scripts/build.js public && node scripts/build.js private",
+    "check:clean": "node scripts/check-clean.js"
+  },
+  "dependencies": {
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource/lalezar": "^5.3.1",
+    "@fontsource/readex-pro": "^5.3.1",
+    "electron": "^45.8.2",
+    "playwright-core": "^1.66.1"
+  }
+}

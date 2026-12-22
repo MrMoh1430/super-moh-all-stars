@@ -1,0 +1,1513 @@
+{
+ "schema": 1,
+ "verified": "2026-12-22",
+ "games": [
+  {
+   "id": "sm64",
+   "title": {
+    "ar": "سوبر ماريو 64",
+    "en": "Super Mario 64"
+   },
+   "year": 1996,
+   "system": "N64",
+   "scene": "castle",
+   "theme": {
+    "a": "#2f7de1",
+    "b": "#8fd0ff",
+    "ground": "#3f9e4d",
+    "accent": "#ffcf33"
+   },
+   "blurb": {
+    "ar": "القلعة واللوحات و120 نجمة، لحالك أو مع أخوياك أونلاين.",
+    "en": "The castle, the paintings and 120 stars, alone or online with friends."
+   },
+   "files": {
+    "rom": {
+     "kind": "n64",
+     "label": {
+      "ar": "روم Super Mario 64 أمريكي أو ياباني",
+      "en": "Super Mario 64 ROM, US or JP"
+     },
+     "sha1": [
+      "9bef1128717f958171a4afac3ed78ee2bb4e86ce",
+      "8a20a5c83d6ceb0f0506cfc9fa20d8f438cafe51"
+     ],
+     "ext": [
+      "z64",
+      "n64",
+      "v64"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "coopdx",
+     "name": "sm64coopdx",
+     "repo": "coop-deluxe/sm64coopdx",
+     "method": "decomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "sm64coopdx.exe",
+      "sm64coopdx"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "أول تشغيل يطلب منك الروم الأمريكي مرة وحدة.",
+      "en": "It asks for the US ROM once, on first start."
+     },
+     "why": {
+      "ar": "الأفضل للعب مع الأخويا: كل المراحل متزامنة أونلاين ومودات Lua.",
+      "en": "Best with friends: every level synced online, plus Lua mods."
+     },
+     "settings": {
+      "type": "args",
+      "map": {
+       "fullscreen": {
+        "on": [
+         "--fullscreen"
+        ],
+        "off": [
+         "--windowed"
+        ]
+       },
+       "width": [
+        "--width",
+        "{v}"
+       ],
+       "height": [
+        "--height",
+        "{v}"
+       ],
+       "skipIntro": {
+        "on": [
+         "--skip-intro"
+        ]
+       },
+       "playerName": [
+        "--playername",
+        "{v}"
+       ]
+      }
+     },
+     "mods": {
+      "dir": "mods",
+      "base": "exe",
+      "accept": [
+       "lua"
+      ],
+      "folders": true
+     },
+     "online": {
+      "type": "direct",
+      "max": 16,
+      "port": 7777,
+      "host": {
+       "args": [
+        "--server",
+        "{port}"
+       ]
+      },
+      "join": {
+       "args": [
+        "--client",
+        "{host}",
+        "{port}"
+       ]
+      },
+      "extra": {
+       "args": [
+        "--no-discord"
+       ]
+      }
+     }
+    },
+    {
+     "id": "ghostship",
+     "name": "Ghostship",
+     "repo": "HarbourMasters/Ghostship",
+     "method": "decomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "Ghostship.exe",
+      "Ghostship.appimage"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "أول تشغيل يطلب منك الروم.",
+      "en": "It asks for the ROM on first start."
+     },
+     "why": {
+      "ar": "الأفضل للعب الفردي: من فريق Ship of Harkinian، بقائمة إعدادات كاملة.",
+      "en": "Best solo: from the Ship of Harkinian team, with a full settings menu."
+     },
+     "settings": {
+      "type": "json",
+      "file": "ghostship.cfg.json",
+      "keys": {
+       "fullscreen": "Window.Fullscreen.Enabled",
+       "width": "Window.Width",
+       "height": "Window.Height"
+      }
+     },
+     "mods": {
+      "dir": "mods",
+      "base": "exe",
+      "accept": [
+       "o2r",
+       "otr"
+      ]
+     },
+     "online": {
+      "type": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sunshine",
+   "title": {
+    "ar": "سوبر ماريو سنشاين",
+    "en": "Super Mario Sunshine"
+   },
+   "year": 2002,
+   "system": "GameCube",
+   "scene": "sea",
+   "theme": {
+    "a": "#ff8a3c",
+    "b": "#ffd98a",
+    "ground": "#1597a8",
+    "accent": "#fff3c4"
+   },
+   "blurb": {
+    "ar": "جزيرة دلفينو و120 شاين، وأونلاين لين 8 لاعبين.",
+    "en": "Isle Delfino and its Shines, with online play for up to eight."
+   },
+   "files": {
+    "disc": {
+     "kind": "disc",
+     "label": {
+      "ar": "نسخة قرص Sunshine أمريكية (GMSE01)",
+      "en": "US Sunshine disc image (GMSE01)"
+     },
+     "ids": [
+      "GMSE01"
+     ],
+     "rev": 0,
+     "ext": [
+      "iso",
+      "gcm",
+      "ciso"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "smslauncher",
+     "name": "SMS Launcher",
+     "repo": "chasem-dev/sms-launcher",
+     "method": "decomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "exe",
+     "asset": {
+      "win": "win-portable\\.exe$",
+      "linux": "\\.AppImage$"
+     },
+     "exe": [],
+     "file": "disc",
+     "why": {
+      "ar": "الأسهل: يجهز لك بورت Sunshine بنفسه من نسختك.",
+      "en": "Easiest: it builds the Sunshine port for you from your own disc."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Settings"
+     },
+     "online": {
+      "type": "ingame",
+      "max": 8,
+      "how": {
+       "ar": "زر Multiplayer داخل SMS Launcher.",
+       "en": "The Multiplayer button inside SMS Launcher."
+      }
+     }
+    },
+    {
+     "id": "smsport",
+     "name": "sms-pc-port",
+     "repo": "chasem-dev/sms-pc-port",
+     "method": "decomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "source",
+     "exe": [
+      "sms.exe",
+      "sms",
+      "sms-standalone.exe",
+      "sms-standalone"
+     ],
+     "cwdMarker": "settings.txt",
+     "file": "disc",
+     "filePass": {
+      "env": "SMS_DISC_IMAGE"
+     },
+     "why": {
+      "ar": "تحكم كامل من هنا: اربط ملف sms.exe اللي جهزه SMS Launcher.",
+      "en": "Full control from here: link the sms.exe that SMS Launcher built."
+     },
+     "settings": {
+      "type": "env",
+      "map": {
+       "fullscreen": {
+        "on": {
+         "SMS_FULLSCREEN": "1"
+        },
+        "off": {
+         "SMS_FULLSCREEN": "0"
+        }
+       },
+       "vsync": {
+        "on": {
+         "SMS_VSYNC": "1"
+        },
+        "off": {
+         "SMS_VSYNC": "0"
+        }
+       },
+       "scale": {
+        "SMS_GX_SCALE": "{v}"
+       },
+       "msaa": {
+        "SMS_MSAA": "{v}"
+       },
+       "fps": {
+        "SMS_FRAME_RATE": "{v}"
+       },
+       "widescreen": {
+        "SMS_WIDESCREEN": "{v}"
+       },
+       "volume": {
+        "SMS_VOLUME": "{v}"
+       },
+       "skipIntro": {
+        "on": {
+         "SMS_SKIP_INTRO": "1"
+        }
+       }
+      },
+      "choices": {
+       "fps": [
+        "30",
+        "60",
+        "120"
+       ],
+       "widescreen": [
+        "16:9",
+        "16:10",
+        "21:9"
+       ]
+      }
+     },
+     "mods": {
+      "dir": "mods",
+      "base": "marker",
+      "folders": true,
+      "protect": [
+       "textures",
+       "languages",
+       "characters",
+       "maps"
+      ]
+     },
+     "online": {
+      "type": "direct",
+      "max": 8,
+      "port": 24002,
+      "udp": true,
+      "host": {
+       "env": {
+        "SMS_MULTIPLAYER": "host",
+        "SMS_MULTIPLAYER_PORT": "{port}",
+        "SMS_MULTIPLAYER_NAME": "{name}"
+       }
+      },
+      "join": {
+       "env": {
+        "SMS_MULTIPLAYER": "join",
+        "SMS_MULTIPLAYER_ADDRESS": "{hostport}",
+        "SMS_MULTIPLAYER_NAME": "{name}"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "galaxy",
+   "title": {
+    "ar": "سوبر ماريو جالكسي",
+    "en": "Super Mario Galaxy"
+   },
+   "year": 2007,
+   "system": "Wii / Switch",
+   "scene": "space",
+   "theme": {
+    "a": "#1b1f5e",
+    "b": "#6a4fc9",
+    "ground": "#f2b84b",
+    "accent": "#ffe27a"
+   },
+   "blurb": {
+    "ar": "من كوكب لكوكب مع روزالينا واللوما.",
+    "en": "Planet to planet with Rosalina and the Lumas."
+   },
+   "files": {
+    "disc": {
+     "kind": "disc",
+     "label": {
+      "ar": "نسخة قرص Galaxy للوي، مراجعة 0 (أمريكي أو أوروبي أو ياباني)",
+      "en": "Wii Galaxy disc image, revision 0 (US, EU or JP)"
+     },
+     "ids": [
+      "RMGE01",
+      "RMGP01",
+      "RMGJ01"
+     ],
+     "rev": 0,
+     "ext": [
+      "iso",
+      "gcm",
+      "ciso",
+      "rvz",
+      "wia",
+      "wbfs"
+     ]
+    },
+    "nx": {
+     "kind": "folder",
+     "label": {
+      "ar": "مجلد نسختك من إصدار السويتش (1.2.0 أو 1.3.1) مفكوك",
+      "en": "Extracted folder of your Switch copy (1.2.0 or 1.3.1)"
+     }
+    }
+   },
+   "ports": [
+    {
+     "id": "nebula",
+     "name": "Nebula",
+     "repo": "keepvaibin/nebula",
+     "method": "decomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "exe",
+     "asset": {
+      "win": "Setup\\.exe$",
+      "linux": "\\.AppImage$"
+     },
+     "exe": [
+      "Nebula.exe"
+     ],
+     "file": "disc",
+     "fileNote": {
+      "ar": "برنامج التثبيت يطلب القرص مرة وحدة.",
+      "en": "Its installer asks for the disc once."
+     },
+     "why": {
+      "ar": "يشتغل على نسخة الوي، مع DLSS وFSR ومودات بصيغة luma.",
+      "en": "Runs from the Wii disc, with DLSS, FSR and .luma mods."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "F1"
+     },
+     "online": {
+      "type": "none"
+     }
+    },
+    {
+     "id": "supernova1",
+     "name": "SuperNova1",
+     "repo": "gminustwo/SuperNova1",
+     "method": "recomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "nova1recomp.exe"
+     ],
+     "file": "nx",
+     "playArgs": [
+      "--play"
+     ],
+     "why": {
+      "ar": "فيه إنجازات RetroAchievements، ويبي نسخة السويتش.",
+      "en": "Has RetroAchievements built in; needs the Switch version."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Start screen"
+     },
+     "mods": {
+      "dir": "mods/smg1",
+      "base": "exe",
+      "accept": [
+       "zip"
+      ],
+      "folders": true
+     },
+     "ra": {
+      "mode": "casual"
+     },
+     "online": {
+      "type": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "galaxy2",
+   "title": {
+    "ar": "سوبر ماريو جالكسي 2",
+    "en": "Super Mario Galaxy 2"
+   },
+   "year": 2010,
+   "system": "Wii / Switch",
+   "scene": "space2",
+   "theme": {
+    "a": "#0d3b66",
+    "b": "#1fa2a6",
+    "ground": "#e4572e",
+    "accent": "#b8f2c8"
+   },
+   "blurb": {
+    "ar": "يوشي معك بين المجرات، والبورت توه نازل هالشهر.",
+    "en": "Yoshi joins across the galaxies. The Wii port only landed this month."
+   },
+   "files": {
+    "disc": {
+     "kind": "disc",
+     "label": {
+      "ar": "نسخة قرص Galaxy 2 للوي",
+      "en": "Wii Galaxy 2 disc image"
+     },
+     "ids": [
+      "SB4E01",
+      "SB4P01",
+      "SB4J01",
+      "SB4W01"
+     ],
+     "rev": null,
+     "ext": [
+      "iso",
+      "gcm",
+      "ciso",
+      "rvz",
+      "wia",
+      "wbfs"
+     ]
+    },
+    "nx": {
+     "kind": "folder",
+     "label": {
+      "ar": "مجلد نسختك من إصدار السويتش (1.2.0 أو 1.4.0) مفكوك",
+      "en": "Extracted folder of your Switch copy (1.2.0 or 1.4.0)"
+     }
+    }
+   },
+   "ports": [
+    {
+     "id": "supernova2",
+     "name": "SuperNova2",
+     "repo": "gminustwo/SuperNova2",
+     "method": "recomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "nova2recomp.exe"
+     ],
+     "file": "nx",
+     "playArgs": [
+      "--play"
+     ],
+     "why": {
+      "ar": "فيه إنجازات RetroAchievements، ويبي نسخة السويتش.",
+      "en": "Has RetroAchievements built in; needs the Switch version."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Start screen"
+     },
+     "mods": {
+      "dir": "mods/smg2",
+      "base": "exe",
+      "accept": [
+       "zip"
+      ],
+      "folders": true
+     },
+     "ra": {
+      "mode": "casual",
+      "game": 190
+     },
+     "online": {
+      "type": "none"
+     }
+    },
+    {
+     "id": "faceship",
+     "name": "FaceShip",
+     "repo": "tangerineturtle1/Faceship",
+     "method": "recomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "exe",
+     "asset": {
+      "win": "Setup.*windows.*\\.exe$",
+      "linux": "Setup.*linux.*\\.AppImage$"
+     },
+     "exe": [
+      "sb4-launcher.exe",
+      "sb4-launcher"
+     ],
+     "file": "disc",
+     "warn": {
+      "ar": "التثبيت يبني اللعبة على جهازك ويحتاج أدوات مايكروسوفت، تقريباً 5 جيجا. وفيه مستودعات تقلد الاسم، هذا الرابط هو الأصلي.",
+      "en": "Setup builds the game on your PC and needs Microsoft build tools, about 5 GB. Look-alike repositories exist; this link is the original."
+     },
+     "why": {
+      "ar": "يشتغل على نسخة الوي، مع Path Tracing ومودات Riivolution.",
+      "en": "Runs from the Wii disc, with path tracing and Riivolution mods."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Launcher"
+     },
+     "online": {
+      "type": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "nsmbw",
+   "title": {
+    "ar": "نيو سوبر ماريو بروس وي",
+    "en": "New Super Mario Bros. Wii"
+   },
+   "year": 2009,
+   "system": "Wii",
+   "scene": "hills",
+   "theme": {
+    "a": "#19a7e0",
+    "b": "#b5ecff",
+    "ground": "#58b947",
+    "accent": "#ff4d4d"
+   },
+   "blurb": {
+    "ar": "أربعة لاعبين وفوضى كاملة على نفس الشاشة أو من بعيد.",
+    "en": "Four players and total chaos, on one couch or apart."
+   },
+   "files": {
+    "disc": {
+     "kind": "disc",
+     "label": {
+      "ar": "نسخة القرص مراجعة 1 (أمريكي، أو أوروبي مع NSMBWiicompiled)",
+      "en": "Disc image revision 1 (US, or EU with NSMBWiicompiled)"
+     },
+     "ids": [
+      "SMNE01",
+      "SMNP01"
+     ],
+     "rev": 1,
+     "ext": [
+      "iso",
+      "gcm",
+      "ciso",
+      "rvz",
+      "wia",
+      "wbfs"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "nsmbwmp",
+     "name": "NSMB Wii Multiplayer",
+     "repo": "WitherBlitz/NSMB-Wii-Recompilation",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "asset": {
+      "win": "windows-x64\\.zip$",
+      "linux": "linux.*(x64|x86_64)"
+     },
+     "exe": [
+      "NSMBW.exe",
+      "NSMBW"
+     ],
+     "altExe": {
+      "name": "Newer SMBW",
+      "exe": [
+       "NewerSMBW.exe",
+       "NewerSMBW"
+      ]
+     },
+     "file": "disc",
+     "fileIds": [
+      "SMNE01"
+     ],
+     "why": {
+      "ar": "الأفضل أونلاين: LAN أو Tailscale، ومعه Newer SMBW.",
+      "en": "Best for playing apart: LAN or Tailscale, and Newer SMBW included."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "F10"
+     },
+     "online": {
+      "type": "lan",
+      "max": 4,
+      "how": {
+       "ar": "من شاشة اختيار الملف: Couch / LAN ثم LAN، والمضيف Create Room والباقي Join. لازم كلكم على نفس الشبكة أو نفس Tailscale.",
+       "en": "On the file screen choose Couch / LAN, then LAN. The host picks Create Room, everyone else Join. All players must share a network or a Tailscale tailnet."
+      }
+     }
+    },
+    {
+     "id": "nsmbwc",
+     "name": "NSMBWiicompiled",
+     "repo": "ral1009/NSMBWiicompiled",
+     "method": "recomp",
+     "status": "early",
+     "platforms": [
+      "win"
+     ],
+     "install": "zip",
+     "exe": [
+      "NSMBWCompiled.exe"
+     ],
+     "file": "disc",
+     "portableFlag": "portable.txt",
+     "why": {
+      "ar": "الأفضل على نفس الجهاز: لين 240 فريم و6K ومودات Riivolution.",
+      "en": "Best on one PC: up to 240 fps, 6K and Riivolution mods."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "F10"
+     },
+     "online": {
+      "type": "local",
+      "max": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "wonder",
+   "title": {
+    "ar": "سوبر ماريو بروس ووندر",
+    "en": "Super Mario Bros. Wonder"
+   },
+   "year": 2023,
+   "system": "Switch",
+   "scene": "flower",
+   "theme": {
+    "a": "#7b2ff7",
+    "b": "#f9a8ff",
+    "ground": "#19b38a",
+    "accent": "#ffe14d"
+   },
+   "blurb": {
+    "ar": "زهرة الووندر تقلب المرحلة فوق تحت.",
+    "en": "One Wonder Flower and the whole level turns inside out."
+   },
+   "files": {
+    "nx": {
+     "kind": "folder",
+     "label": {
+      "ar": "مجلد ExeFS وRomFS من نسختك (1.0.0 أو 1.2.1)",
+      "en": "ExeFS and RomFS folder from your copy (1.0.0 or 1.2.1)"
+     }
+    },
+    "nx2": {
+     "kind": "folder",
+     "label": {
+      "ar": "نسختك من إصدار Switch 2",
+      "en": "Your Switch 2 Edition dump"
+     }
+    }
+   },
+   "ports": [
+    {
+     "id": "superwonders",
+     "name": "SuperWonders",
+     "repo": "vfjoo888/SuperWonders",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "wonder.exe"
+     ],
+     "builder": [
+      "Start WonderBuilder.cmd"
+     ],
+     "file": "nx",
+     "warn": {
+      "ar": "لا تنسخ أي أمر PowerShell من التعليقات، صاحب المشروع نفسه محذر منها.",
+      "en": "Never paste PowerShell commands from comments; the project itself warns about them."
+     },
+     "why": {
+      "ar": "لنسخة السويتش الأولى، وواجهته فيها عربي.",
+      "en": "For the original Switch version, with an Arabic menu."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "F1"
+     },
+     "online": {
+      "type": "ingame",
+      "how": {
+       "ar": "Nextendo Online من قائمة F1.",
+       "en": "Nextendo Online, from the F1 menu."
+      }
+     }
+    },
+    {
+     "id": "wondershot",
+     "name": "Wondershot",
+     "repo": "Kendoismebutmaybenot/wondershot",
+     "method": "recomp",
+     "status": "early",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [],
+     "builder": [
+      "WondershotBuilder.exe"
+     ],
+     "file": "nx2",
+     "why": {
+      "ar": "لنسخة Switch 2، وفيه أونلاين بغرف بدون فتح بورتات.",
+      "en": "For the Switch 2 Edition, with online rooms and no port forwarding."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "F1"
+     },
+     "online": {
+      "type": "ingame",
+      "how": {
+       "ar": "F1 ثم Online ثم Online multiplayer، وبعدها Play via Local Wireless من Bellabel Park.",
+       "en": "F1, Online, Online multiplayer, then Play via Local Wireless in Bellabel Park."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "smw",
+   "title": {
+    "ar": "سوبر ماريو وورلد",
+    "en": "Super Mario World"
+   },
+   "year": 1990,
+   "system": "SNES",
+   "scene": "dino",
+   "theme": {
+    "a": "#3a86c8",
+    "b": "#ffe8b0",
+    "ground": "#d98032",
+    "accent": "#7ee081"
+   },
+   "blurb": {
+    "ar": "جزيرة الديناصورات وأول ظهور ليوشي.",
+    "en": "Dinosaur Land and Yoshi's first ride."
+   },
+   "files": {
+    "rom": {
+     "kind": "snes",
+     "label": {
+      "ar": "روم Super Mario World أمريكي",
+      "en": "Super Mario World ROM, US"
+     },
+     "sha1": [
+      "6b47bb75d16514b6a476aa0c73a683a2a4c18765"
+     ],
+     "ext": [
+      "sfc",
+      "smc"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "smwrecomp",
+     "name": "SuperMarioWorldRecomp",
+     "repo": "mstan/SuperMarioWorldRecomp",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [],
+     "file": "rom",
+     "fileNote": {
+      "ar": "يطلب الروم من شاشته.",
+      "en": "It asks for the ROM on its own screen."
+     },
+     "why": {
+      "ar": "الأسهل: شاشة عريضة وكوب للاعبين بنفس الوقت.",
+      "en": "Easiest: widescreen and simultaneous co-op."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Launcher"
+     },
+     "online": {
+      "type": "local",
+      "max": 2
+     }
+    },
+    {
+     "id": "snesrevsmw",
+     "name": "snesrev/smw",
+     "repo": "snesrev/smw",
+     "method": "decomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "source",
+     "exe": [
+      "smw.exe",
+      "smw"
+     ],
+     "file": "rom",
+     "why": {
+      "ar": "الكلاسيكي المجرب، بس لازم تبنيه بنفسك مرة وحدة.",
+      "en": "The proven classic, but you build it yourself once."
+     },
+     "settings": {
+      "type": "ini",
+      "file": "smw.ini",
+      "keys": {
+       "fullscreen": [
+        "Graphics",
+        "Fullscreen",
+        "1",
+        "0"
+       ],
+       "scale": [
+        "Graphics",
+        "WindowScale"
+       ],
+       "smooth": [
+        "Graphics",
+        "LinearFiltering",
+        "1",
+        "0"
+       ],
+       "audio": [
+        "Sound",
+        "EnableAudio",
+        "1",
+        "0"
+       ]
+      }
+     },
+     "online": {
+      "type": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "smb3",
+   "title": {
+    "ar": "سوبر ماريو بروس 3",
+    "en": "Super Mario Bros. 3"
+   },
+   "year": 1988,
+   "system": "NES",
+   "scene": "stage",
+   "theme": {
+    "a": "#c8102e",
+    "b": "#ffb199",
+    "ground": "#2b2d42",
+    "accent": "#ffd166"
+   },
+   "blurb": {
+    "ar": "بدلة الراكون والستارة الحمراء.",
+    "en": "The raccoon suit and the red curtain."
+   },
+   "files": {
+    "rom": {
+     "kind": "nes",
+     "label": {
+      "ar": "روم Super Mario Bros. 3 أمريكي Rev 1",
+      "en": "Super Mario Bros. 3 ROM, US Rev 1"
+     },
+     "sha1": [],
+     "ext": [
+      "nes"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "mushroom",
+     "name": "Mushroom Recompiled",
+     "repo": "gorigamia/mushroomrecompiled",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "MushroomRecompiled.exe"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "يطلب الروم من قائمته أول مرة.",
+      "en": "It asks for the ROM the first time."
+     },
+     "why": {
+      "ar": "شاشة عريضة حقيقية، بس صاحبه يقول ما جرب اللعبة كاملة للحين.",
+      "en": "True widescreen, though its author has not validated the full game yet."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Esc"
+     },
+     "online": {
+      "type": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "smb1",
+   "title": {
+    "ar": "سوبر ماريو بروس",
+    "en": "Super Mario Bros."
+   },
+   "year": 1985,
+   "system": "NES",
+   "scene": "blocks",
+   "theme": {
+    "a": "#5c94fc",
+    "b": "#a9c6ff",
+    "ground": "#b5532a",
+    "accent": "#fcbc3c"
+   },
+   "blurb": {
+    "ar": "اللي بدأ كل شي.",
+    "en": "The one that started it all."
+   },
+   "files": {
+    "rom": {
+     "kind": "nes",
+     "label": {
+      "ar": "روم Super Mario Bros. (World)",
+      "en": "Super Mario Bros. ROM (World)"
+     },
+     "sha1": [
+      "facee9c577a5262dbe33ac4930bb0b58c8c037f7"
+     ],
+     "ext": [
+      "nes"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "smb1recomp",
+     "name": "SuperMarioBrosRecomp",
+     "repo": "mstan/SuperMarioBrosNESRecomp",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "asset": {
+      "win": "windows-x64\\.zip$",
+      "linux": "linux"
+     },
+     "exe": [
+      "SuperMarioBrosRecomp.exe",
+      "SuperMarioBrosRecomp"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "يطلب الروم أول مرة ويحفظ مكانه.",
+      "en": "It asks for the ROM once and remembers it."
+     },
+     "why": {
+      "ar": "ينلعب كامل، وفيه كوب محلي وأونلاين.",
+      "en": "Fully playable, with local and online co-op."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Esc"
+     },
+     "online": {
+      "type": "ingame",
+      "max": 2,
+      "how": {
+       "ar": "Netplay من داخل اللعبة.",
+       "en": "Netplay, inside the game."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mk64",
+   "title": {
+    "ar": "ماريو كارت 64",
+    "en": "Mario Kart 64"
+   },
+   "year": 1996,
+   "system": "N64",
+   "scene": "track",
+   "theme": {
+    "a": "#f25f3a",
+    "b": "#ffc76b",
+    "ground": "#4a4e69",
+    "accent": "#6df0c2"
+   },
+   "blurb": {
+    "ar": "قوس قزح، وصدفة زرقاء في آخر لفة.",
+    "en": "Rainbow Road, and a blue shell on the last lap."
+   },
+   "files": {
+    "rom": {
+     "kind": "n64",
+     "label": {
+      "ar": "روم Mario Kart 64 أمريكي",
+      "en": "Mario Kart 64 ROM, US"
+     },
+     "sha1": [
+      "579c48e211ae952530ffc8738709f078d5dd215e"
+     ],
+     "ext": [
+      "z64",
+      "n64",
+      "v64"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "spaghetti",
+     "name": "SpaghettiKart",
+     "repo": "HarbourMasters/SpaghettiKart",
+     "method": "decomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "Spaghettify.exe",
+      "spaghetti.appimage"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "أول تشغيل يطلب منك الروم.",
+      "en": "It asks for the ROM on first start."
+     },
+     "why": {
+      "ar": "من HarbourMasters، مع مودات بصيغة o2r.",
+      "en": "From HarbourMasters, with .o2r mods."
+     },
+     "settings": {
+      "type": "json",
+      "file": "spaghettify.cfg.json",
+      "keys": {
+       "fullscreen": "Window.Fullscreen.Enabled",
+       "width": "Window.Width",
+       "height": "Window.Height"
+      }
+     },
+     "mods": {
+      "dir": "mods",
+      "base": "exe",
+      "accept": [
+       "o2r",
+       "zip"
+      ]
+     },
+     "online": {
+      "type": "local",
+      "max": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "papermario",
+   "title": {
+    "ar": "بيبر ماريو",
+    "en": "Paper Mario"
+   },
+   "year": 2000,
+   "system": "N64",
+   "scene": "paper",
+   "theme": {
+    "a": "#e8505b",
+    "b": "#ffe3d8",
+    "ground": "#7fb77e",
+    "accent": "#fff"
+   },
+   "blurb": {
+    "ar": "ماريو ورق في قصة كاملة.",
+    "en": "A paper-thin Mario in a full-size story."
+   },
+   "files": {
+    "rom": {
+     "kind": "n64",
+     "label": {
+      "ar": "روم Paper Mario أمريكي",
+      "en": "Paper Mario ROM, US"
+     },
+     "sha1": [
+      "3837f44cda784b466c9a2d99df70d77c322b97a0"
+     ],
+     "ext": [
+      "z64",
+      "n64",
+      "v64"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "paperboat",
+     "name": "PaperBoat",
+     "repo": "HarbourMasters/PaperBoat",
+     "method": "decomp",
+     "status": "stable",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "paperboat.exe",
+      "paperboat.appimage"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "أول تشغيل يطلب منك الروم.",
+      "en": "It asks for the ROM on first start."
+     },
+     "why": {
+      "ar": "من HarbourMasters، مع مودات بصيغة o2r.",
+      "en": "From HarbourMasters, with .o2r mods."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Esc"
+     },
+     "mods": {
+      "dir": "mods",
+      "base": "exe",
+      "accept": [
+       "o2r",
+       "otr"
+      ]
+     },
+     "online": {
+      "type": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "party1",
+   "title": {
+    "ar": "ماريو بارتي",
+    "en": "Mario Party"
+   },
+   "year": 1998,
+   "system": "N64",
+   "scene": "party",
+   "theme": {
+    "a": "#00a5a8",
+    "b": "#ffd1dc",
+    "ground": "#3d2c6b",
+    "accent": "#ffe14d"
+   },
+   "blurb": {
+    "ar": "ألعاب صغيرة، نجوم، وصداقات تنتهي.",
+    "en": "Minigames, stars and ruined friendships."
+   },
+   "files": {
+    "rom": {
+     "kind": "n64",
+     "label": {
+      "ar": "روم Mario Party أمريكي",
+      "en": "Mario Party ROM, US"
+     },
+     "sha1": [
+      "1159bd56730094bfc71be30113e1cfc8bacf34f3"
+     ],
+     "ext": [
+      "z64",
+      "n64",
+      "v64"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "mp1",
+     "name": "Mario Party: Recompiled",
+     "repo": "n64hub/mario-party-recomp",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "MarioPartyRecompiled.exe",
+      "MarioPartyRecompiled"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "اختر Load ROM أول مرة.",
+      "en": "Choose Load ROM the first time."
+     },
+     "why": {
+      "ar": "ينلعب بشاشة عريضة، لين أربعة على نفس الجهاز.",
+      "en": "Plays in widescreen, up to four on one PC."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Launcher"
+     },
+     "mods": {
+      "dir": "MarioPartyRecompiled/mods",
+      "base": "localappdata",
+      "accept": [
+       "nrm"
+      ]
+     },
+     "online": {
+      "type": "local",
+      "max": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "party2",
+   "title": {
+    "ar": "ماريو بارتي 2",
+    "en": "Mario Party 2"
+   },
+   "year": 1999,
+   "system": "N64",
+   "scene": "party",
+   "theme": {
+    "a": "#8a4fff",
+    "b": "#ffcf9f",
+    "ground": "#3d2c6b",
+    "accent": "#ffe14d"
+   },
+   "blurb": {
+    "ar": "ألعاب صغيرة، نجوم، وصداقات تنتهي.",
+    "en": "Minigames, stars and ruined friendships."
+   },
+   "files": {
+    "rom": {
+     "kind": "n64",
+     "label": {
+      "ar": "روم Mario Party 2 أمريكي",
+      "en": "Mario Party 2 ROM, US"
+     },
+     "sha1": [
+      "166eda1c05670d337e2c3f15a5db528ae1e5d6e3"
+     ],
+     "ext": [
+      "z64",
+      "n64",
+      "v64"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "mp2",
+     "name": "Mario Party 2: Recompiled",
+     "repo": "n64hub/mario-party-2-recomp",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "MarioParty2Recompiled.exe",
+      "MarioParty2Recompiled"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "اختر Load ROM أول مرة.",
+      "en": "Choose Load ROM the first time."
+     },
+     "why": {
+      "ar": "ينلعب بشاشة عريضة، لين أربعة على نفس الجهاز.",
+      "en": "Plays in widescreen, up to four on one PC."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Launcher"
+     },
+     "mods": {
+      "dir": "MarioParty2Recompiled/mods",
+      "base": "localappdata",
+      "accept": [
+       "nrm"
+      ]
+     },
+     "online": {
+      "type": "local",
+      "max": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "party3",
+   "title": {
+    "ar": "ماريو بارتي 3",
+    "en": "Mario Party 3"
+   },
+   "year": 2000,
+   "system": "N64",
+   "scene": "party",
+   "theme": {
+    "a": "#e63973",
+    "b": "#a8e0ff",
+    "ground": "#3d2c6b",
+    "accent": "#ffe14d"
+   },
+   "blurb": {
+    "ar": "ألعاب صغيرة، نجوم، وصداقات تنتهي.",
+    "en": "Minigames, stars and ruined friendships."
+   },
+   "files": {
+    "rom": {
+     "kind": "n64",
+     "label": {
+      "ar": "روم Mario Party 3 أمريكي",
+      "en": "Mario Party 3 ROM, US"
+     },
+     "sha1": [
+      "6beb80ff822b96bcf85dcdb512e8b2b7969d8259"
+     ],
+     "ext": [
+      "z64",
+      "n64",
+      "v64"
+     ]
+    }
+   },
+   "ports": [
+    {
+     "id": "mp3",
+     "name": "Mario Party 3: Recompiled",
+     "repo": "n64hub/mario-party-3-recomp",
+     "method": "recomp",
+     "status": "beta",
+     "platforms": [
+      "win",
+      "linux"
+     ],
+     "install": "zip",
+     "exe": [
+      "MarioParty3Recompiled.exe",
+      "MarioParty3Recompiled"
+     ],
+     "file": "rom",
+     "fileNote": {
+      "ar": "اختر Load ROM أول مرة.",
+      "en": "Choose Load ROM the first time."
+     },
+     "why": {
+      "ar": "ينلعب بشاشة عريضة، لين أربعة على نفس الجهاز.",
+      "en": "Plays in widescreen, up to four on one PC."
+     },
+     "settings": {
+      "type": "ingame",
+      "key": "Launcher"
+     },
+     "mods": {
+      "dir": "MarioParty3Recompiled/mods",
+      "base": "localappdata",
+      "accept": [
+       "nrm"
+      ]
+     },
+     "online": {
+      "type": "local",
+      "max": 4
+     }
+    }
+   ]
+  }
+ ]
+}
