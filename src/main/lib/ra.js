@@ -24,4 +24,11 @@ async function progress({ user, key, fetcher = fetch }) {
     earned: Number(g.NumAwarded) || 0, hard: Number(g.NumAwardedHardcore) || 0, total: Number(g.MaxPossible) || 0
   })).sort((a, b) => b.earned / (b.total || 1) - a.earned / (a.total || 1));
 }
-module.exports = { progress };
+// One game's list, newest unlock state included, for the details page and the Home menu.
+async function game({ user, key, id, fetcher = fetch }) {
+  if (!user || !key) throw new Error('ra_auth');
+  const j = await call(fetcher, 'API_GetGameInfoAndUserProgress', { u: user, y: key, g: id });
+  return Object.values(j.Achievements || {}).sort((a, b) => a.DisplayOrder - b.DisplayOrder)
+    .map((a) => ({ title: String(a.Title), text: String(a.Description), points: Number(a.Points) || 0, done: !!(a.DateEarned || a.DateEarnedHardcore) }));
+}
+module.exports = { progress, game };

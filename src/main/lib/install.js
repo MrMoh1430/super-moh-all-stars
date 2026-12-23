@@ -154,22 +154,26 @@ function guessExe(dir) {
   return hits.length === 1 ? hits[0] : null;
 }
 
-// Unpacks next to the current version, then swaps. Files the player made (saves, settings, mods)
-// are carried over from the old folder, never the other way round.
+// Unpacks beside the current version, then moves the new files over it. A prepared game can be tens of
+// gigabytes, so the folder itself is never copied. `keep` lists files where the player's copy wins.
 async function unpack(archive, target, keep = []) {
-  const fresh = target + '.new', old = target + '.old';
+  const fresh = target + '.new', held = new Set(keep.map((k) => path.normalize(k)));
   fs.rmSync(fresh, { recursive: true, force: true });
   fs.mkdirSync(fresh, { recursive: true });
   try {
     if (/\.zip$/i.test(archive)) await unzip(archive, fresh); else await untar(archive, fresh);
-    if (fs.existsSync(target)) fs.cpSync(target, fresh, { recursive: true, force: false, errorOnExist: false });
-    // A config file the release also ships: the player's edited copy wins.
-    for (const k of keep) if (fs.existsSync(path.join(target, k))) fs.copyFileSync(path.join(target, k), path.join(fresh, k));
-  } catch (e) { fs.rmSync(fresh, { recursive: true, force: true }); throw e; }
-  fs.rmSync(old, { recursive: true, force: true });
-  if (fs.existsSync(target)) fs.renameSync(target, old);
-  try { fs.renameSync(fresh, target); } catch (e) { if (fs.existsSync(old)) fs.renameSync(old, target); throw e; }
-  fs.rmSync(old, { recursive: true, force: true });
+    if (!fs.existsSync(target)) return fs.renameSync(fresh, target);
+    const isHeld = (rel) => { for (let d = rel; d && d !== '.'; d = path.dirname(d)) if (held.has(d)) return true; return false; };
+    const merge = (rel) => {
+      for (const e of fs.readdirSync(path.join(fresh, rel), { withFileTypes: true })) {
+        const r = path.join(rel, e.name), to = path.join(target, r);
+        if (e.isDirectory()) { fs.mkdirSync(to, { recursive: true }); merge(r); continue; }
+        if (fs.existsSync(to) && isHeld(r)) continue;
+        fs.rmSync(to, { force: true }); fs.renameSync(path.join(fresh, r), to);
+      }
+    };
+    merge('');
+  } finally { fs.rmSync(fresh, { recursive: true, force: true }); }
 }
 
-module.exports = { latest, download, unpack, unzip, findExe, guessExe, rankAssets, assertHost, ARCHIVE };
+module.exports = { latest, download, get, inside, unpack, unzip, findExe, guessExe, rankAssets, assertHost, ARCHIVE };

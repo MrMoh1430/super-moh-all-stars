@@ -1,7 +1,7 @@
 'use strict';
 // Fails if anything that looks like a game, a key or a personal file is inside a folder.
 const fs = require('fs'), path = require('path');
-const EXT = /\.(z64|n64|v64|sfc|smc|nes|iso|gcm|ciso|rvz|wia|wbfs|nsp|xci|nca|nsz|nup|o2r|otr|keys|sav)$/i;
+const EXT = /\.(z64|n64|v64|sfc|smc|nes|iso|gcm|ciso|rvz|wia|wbfs|nsp|xci|nca|nsz|nup|gb|gba|gbc|nds|3ds|cci|cxi|zcci|zcxi|fds|wua|wud|wux|gcz|o2r|otr|keys|sav)$/i;
 const MAGIC = [[0, '80371240'], [0, '37804012'], [0, '40123780'], [0, '4e45531a'], [0, '57424653'], [0, '52565a01'], [0, '57494101'], [0x18, '5d1c9ea3'], [0x1c, 'c2339f3d'], [0x100, '48454144']];
 function check(dir) {
   const bad = [], walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {

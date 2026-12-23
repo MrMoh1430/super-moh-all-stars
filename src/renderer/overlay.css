@@ -1,0 +1,15 @@
+.over { background: #0b0a18; display: grid; grid-template: 1fr 48px / 400px 1fr; }
+#shot { position: fixed; inset: 0; z-index: -1; overflow: hidden; } #shot > * { width: 100%; height: 100%; object-fit: cover; display: block; }
+#shot img { filter: blur(14px) saturate(1.1); transform: scale(1.05); } [dir=rtl] #shot > svg { transform: scaleX(-1); }
+#shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgb(var(--shade) / .97) 370px, rgb(var(--shade) / .74)); } [dir=rtl] #shot::after { transform: scaleX(-1); }
+#rail { padding: 46px 30px 20px; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; animation: in .22s ease-out; }
+#rail h1 { font-size: 34px; margin-inline: 18px; } #rail > p { color: var(--dim); margin: 2px 18px 22px; font-size: 14px; }
+#rail button { text-align: start; font: 400 23px/1.2 Lalezar; padding: 12px 18px; border-radius: 14px; } #rail button:hover { background: var(--raise); }
+#rail button[aria-current=true] { background: var(--raise); } #rail button:focus { background: var(--accent); color: var(--on-accent); outline: none; }
+#rail .end { margin-top: auto; padding-top: 18px; display: grid; } #rail .end button { font: 600 16px/1.3 Readex; padding: 10px 18px; }
+#pane { padding: 46px 60px 20px 40px; overflow-y: auto; min-height: 0; } [dir=rtl] #pane { padding: 46px 40px 20px 60px; }
+#pane > div { max-width: 860px; animation: rise .2s ease-out; } #pane h2 { font-size: 32px; margin-bottom: 12px; } #pane .note { max-width: 62ch; } #pane .row { margin-top: 16px; }
+.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin-block: 16px; } .slot { background: var(--panel); border-radius: 16px; padding: 14px 18px; } .slot b { font: 400 21px/1.3 Lalezar; } .slot .row { margin-top: 10px !important; }
+.over #hints { grid-column: 1 / -1; background: none; }
+.apply { position: sticky; bottom: 0; margin-top: 18px; padding: 12px 18px; border-radius: 16px; background: var(--raise); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@keyframes in { from { opacity: 0; transform: translateX(-40px); } } [dir=rtl] #rail { animation-name: inr; } @keyframes inr { from { opacity: 0; transform: translateX(40px); } }
