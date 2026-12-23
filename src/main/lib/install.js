@@ -9,7 +9,7 @@ const { Readable, Transform } = require('stream');
 const yauzl = require('yauzl');
 
 const HOSTS = new Set(['github.com', 'api.github.com', 'objects.githubusercontent.com', 'release-assets.githubusercontent.com']);
-const UA = { 'User-Agent': 'ultra-all-stars-launcher' };
+const UA = { 'User-Agent': 'supermoh-launcher' };
 const PLAT = process.platform === 'win32' ? 'win' : 'linux';
 
 function assertHost(u) {

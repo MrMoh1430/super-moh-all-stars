@@ -25,7 +25,7 @@ const edition = (() => { if (!app.isPackaged && process.env.UAS_EDITION) return 
 const isPrivate = edition === 'private', isCloud = edition === 'cloud', portable = isPrivate || isCloud;
 // The private and cloud editions are portable: everything it writes stays beside the program.
 const home = process.env.UAS_HOME || (app.isPackaged ? path.dirname(process.execPath) : path.join(ROOT, '.dev-data'));
-const dataDir = portable || process.env.UAS_HOME || !app.isPackaged ? path.join(home, 'data') : path.join(app.getPath('appData'), 'UltraAllStars');
+const dataDir = portable || process.env.UAS_HOME || !app.isPackaged ? path.join(home, 'data') : ['UltraAllStars', 'SuperMoh'].map((n) => path.join(app.getPath('appData'), n)).find((d, i) => i || fs.existsSync(d)); // the first name this program had
 fs.mkdirSync(dataDir, { recursive: true });
 app.setPath('userData', path.join(dataDir, 'browser'));
 const vaultDir = path.join(home, 'vault');
@@ -589,7 +589,7 @@ const handlers = {
     const id = store.data.prefs.discordId;
     if (!/^\d{17,20}$/.test(id)) throw new Error('discord_id');
     const ar = store.data.prefs.lang === 'ar';
-    store.data.discord = await auth.login({ clientId: id, open: (u) => shell.openExternal(u), page: `<!doctype html><meta charset="utf-8"><title>Ultra All-Stars</title><body dir="${ar ? 'rtl' : 'ltr'}" style="font:600 22px system-ui;background:#14122b;color:#fff;display:grid;place-items:center;height:100vh;margin:0"><p>${ar ? 'تم، ارجع للانتشر.' : 'Done. Go back to the launcher.'}</p>` });
+    store.data.discord = await auth.login({ clientId: id, open: (u) => shell.openExternal(u), page: `<!doctype html><meta charset="utf-8"><title>SuperMoh</title><body dir="${ar ? 'rtl' : 'ltr'}" style="font:600 22px system-ui;background:#14122b;color:#fff;display:grid;place-items:center;height:100vh;margin:0"><p>${ar ? 'تم، ارجع للانتشر.' : 'Done. Go back to the launcher.'}</p>` });
     changed(); if (win) win.focus();
   },
   discordLogout() { store.data.discord = null; changed(); },
@@ -648,7 +648,7 @@ else {
     session.defaultSession.setPermissionRequestHandler((_w, _p, cb) => cb(false));
     if (isPrivate) { fs.mkdirSync(vaultDir, { recursive: true }); try { handlers.vaultScan(); } catch (e) { console.error(e); } }
     win = new BrowserWindow({
-      width: 1360, height: 840, minWidth: 980, minHeight: 640, frame: false, show: false, backgroundColor: '#14122b', title: 'Super Mario Ultra All-Stars',
+      width: 1360, height: 840, minWidth: 980, minHeight: 640, frame: false, show: false, backgroundColor: '#14122b', title: 'SuperMoh',
       icon: path.join(ROOT, 'assets/icon.png'),
       webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, devTools: !app.isPackaged }
     });

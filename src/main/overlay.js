@@ -27,7 +27,7 @@ class Overlay {
   }
   make() {
     if (this.win && !this.win.isDestroyed()) return this.win;
-    this.win = new BrowserWindow({ show: false, frame: false, transparent: true, resizable: false, skipTaskbar: true, alwaysOnTop: true, fullscreenable: false, hasShadow: false, title: 'Ultra All-Stars',
+    this.win = new BrowserWindow({ show: false, frame: false, transparent: true, resizable: false, skipTaskbar: true, alwaysOnTop: true, fullscreenable: false, hasShadow: false, title: 'SuperMoh',
       webPreferences: { preload: this.host.preload, contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false } });
     this.win.setAlwaysOnTop(true, 'screen-saver');
     this.win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));

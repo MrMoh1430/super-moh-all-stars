@@ -1,10 +1,15 @@
-# Super Mario Ultra All-Stars
+# SuperMoh
 
 لانتشر ويندوز يجمع بورتات ماريو الأصلية (بدون محاكي) في مكان واحد، عربي وإنجليزي.
 A Windows launcher that gathers native Mario PC ports in one place, in Arabic and English.
 
 **ما فيه ألعاب ولا ينزّل ألعاب.** كل لاعب يستخدم نسخته هو. مشروع معجبين غير رسمي.
 **It contains no games and downloads none.** Everyone uses their own copies. Unofficial fan project, not affiliated with Nintendo. All scenery is original vector art.
+
+## Download · التحميل
+
+من صفحة [Releases](../../releases/latest) حمّل ملف `win64.zip`، فك الضغط، وشغّل `SuperMoh.exe`.
+Get the `win64.zip` from [Releases](../../releases/latest), unzip it and run `SuperMoh.exe`. The program is not signed, so Windows may show a warning.
 
 ## Run and build
 
@@ -14,14 +19,14 @@ npm start              # development; data goes to .dev-data/
 npm test               # unit tests
 npm run test:ui        # screenshots of every page (needs a display, or xvfb-run)
 npm run test:e2e       # full journey with a stand-in port, never a real one (Linux)
-npm run build          # dist/UltraAllStars-public, -private and -cloud
+npm run build          # dist/SuperMoh-public, -private and -cloud
 ```
 
 ## Three editions, one source
 
 | | public | private | cloud |
 |---|---|---|---|
-| Data | `%APPDATA%\UltraAllStars` | beside the program (USB friendly) | beside the program |
+| Data | `%APPDATA%\SuperMoh` | beside the program (USB friendly) | beside the program |
 | `vault` folder for your own files | no | yes, matched by content | no |
 | Your cloud folder or WebDAV | no | fills it | downloads one game at a time, and "Free up space" keeps saves and mods |
 | Game files in the build | never | never; you add yours after unzipping | never |

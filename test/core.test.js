@@ -193,12 +193,12 @@ test('Discord IPC: handshake, split frames, presence with invite, incoming join'
 
 test('Discord login uses PKCE, checks state and keeps no token', async () => {
   const seen = []; let first;
-  const fetcher = async (u, o) => { seen.push([u, o]); return Response.json(u.endsWith('token') ? { access_token: 'T' } : { id: '9', username: 'moh', global_name: 'Mohammed', avatar: null }); };
+  const fetcher = async (u, o) => { seen.push([u, o]); return Response.json(u.endsWith('token') ? { access_token: 'T' } : { id: '9', username: 'moh', global_name: 'Sam', avatar: null }); };
   const me = await auth.login({ clientId: '1', port: 53991, fetcher, open: async (u) => {
     const q = new URL(u).searchParams; first = q; const cb = 'http://127.0.0.1:53991/callback?code=C&state=';
     assert.equal((await fetch(cb + 'wrong')).status, 400); await fetch(cb + q.get('state'));
   } });
-  assert.deepEqual(me, { id: '9', name: 'Mohammed', avatar: null });
+  assert.deepEqual(me, { id: '9', name: 'Sam', avatar: null });
   const body = seen[0][1].body; assert.equal(crypto.createHash('sha256').update(body.get('code_verifier')).digest('base64url'), first.get('code_challenge')); assert.equal(body.get('client_secret'), null);
 });
 

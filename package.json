@@ -1,7 +1,7 @@
 {
-  "name": "super-mario-ultra-all-stars",
-  "productName": "Super Mario Ultra All-Stars",
-  "version": "0.2.0",
+  "name": "supermoh",
+  "productName": "SuperMoh",
+  "version": "0.2.1",
   "description": "Launcher for native PC ports. Contains no games and no game data.",
   "main": "src/main/main.js",
   "private": true,
